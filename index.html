@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – HTML Tables – Year 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radios ── */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ answer options ── */
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ══ MCQ CSS engine: correct = c ══ */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-ok           { display:block; }
+#q_c:checked ~ .qbox .reveal-correct  { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_b:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-bad-b        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- HEADER BANNER -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Year 7 Computer Science &nbsp;&middot;&nbsp; HTML
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; HTML Tables
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; &lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;, border &amp; bgcolor</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task header -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A Year 7 student writes the following HTML to create a table of subject grades on their web page:
+    </p>
+  </div>
+
+  <!-- Code block -->
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 22px;margin-bottom:18px;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.1;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;table</span> <span style="color:#a6e3a1;">border</span>=<span style="color:#fab387;">"3"</span><span style="color:#89b4fa;">&gt;</span>
+  <span style="color:#89dceb;">&lt;tr&gt;</span>
+    <span style="color:#a6e3a1;">&lt;th</span> <span style="color:#a6e3a1;">bgcolor</span>=<span style="color:#fab387;">"lightblue"</span><span style="color:#a6e3a1;">&gt;</span>Subject<span style="color:#a6e3a1;">&lt;/th&gt;</span>
+    <span style="color:#a6e3a1;">&lt;th</span> <span style="color:#a6e3a1;">bgcolor</span>=<span style="color:#fab387;">"lightblue"</span><span style="color:#a6e3a1;">&gt;</span>Grade<span style="color:#a6e3a1;">&lt;/th&gt;</span>
+  <span style="color:#89dceb;">&lt;/tr&gt;</span>
+  <span style="color:#89dceb;">&lt;tr&gt;</span>
+    <span style="color:#fab387;">&lt;td&gt;</span>Maths<span style="color:#fab387;">&lt;/td&gt;</span>
+    <span style="color:#fab387;">&lt;td&gt;</span>A<span style="color:#fab387;">&lt;/td&gt;</span>
+  <span style="color:#89dceb;">&lt;/tr&gt;</span>
+  <span style="color:#89dceb;">&lt;tr&gt;</span>
+    <span style="color:#fab387;">&lt;td&gt;</span>English<span style="color:#fab387;">&lt;/td&gt;</span>
+    <span style="color:#fab387;">&lt;td&gt;</span>B<span style="color:#fab387;">&lt;/td&gt;</span>
+  <span style="color:#89dceb;">&lt;/tr&gt;</span>
+<span style="color:#89b4fa;">&lt;/table&gt;</span></code>
+  </div>
+
+  <!-- Question card -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Which option correctly describes what a browser will display when it reads this HTML?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:16px;">Think carefully about what each tag and attribute does before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+
+      <!-- Option A -->
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        A table with a 3-pixel border, with the light blue background colour applied to the <strong>entire table</strong> because <code style="font-family:'Courier New',monospace;">bgcolor</code> is written on the <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> tags which control the whole table
+      </label>
+
+      <!-- Option B -->
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        A table that is only <strong>3 pixels wide</strong> on the screen, because <code style="font-family:'Courier New',monospace;">border="3"</code> controls the width of the table
+      </label>
+
+      <!-- Option C — CORRECT -->
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        A table with a solid <strong>3-pixel border</strong> around it, a heading row showing &ldquo;Subject&rdquo; and &ldquo;Grade&rdquo; in <strong>bold, centred</strong> text with a <strong>light blue background</strong>, and two plain data rows below
+      </label>
+
+      <!-- Option D -->
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        A table with no visible border and no cell colours, because <code style="font-family:'Courier New',monospace;">border</code> only creates dotted lines and <code style="font-family:'Courier New',monospace;">bgcolor</code> does not work directly in HTML &mdash; it requires CSS instead
+      </label>
+
+      <!-- ── CORRECT: C ── -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is how to read each part of this code step by step:
+        <div class="reveal-correct">
+
+          <!-- Attribute breakdown table -->
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+              <thead>
+                <tr>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Code</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;table border="3"&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Draws a <strong>solid black border 3 pixels thick</strong> around the table and between all its cells. The <code style="font-family:'Courier New',monospace;">border</code> attribute always goes on the <code style="font-family:'Courier New',monospace;">&lt;table&gt;</code> tag.</td>
+                </tr>
+                <tr style="background:#f9f9f9;">
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;th bgcolor="lightblue"&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Creates a <strong>heading cell</strong> with a light blue background. <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> cells are automatically displayed <strong>bold and centred</strong> &mdash; no extra attributes needed. <code style="font-family:'Courier New',monospace;">bgcolor</code> goes on the individual cell tag, not on <code style="font-family:'Courier New',monospace;">&lt;table&gt;</code>.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;td&gt;Maths&lt;/td&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">A plain <strong>data cell</strong> with no background colour. <code style="font-family:'Courier New',monospace;">&lt;td&gt;</code> text is displayed in normal (not bold) style.</td>
+                </tr>
+                <tr style="background:#f9f9f9;">
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;tr&gt; ... &lt;/tr&gt;</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Each pair creates <strong>one complete row</strong>. This table has 3 rows: 1 heading row + 2 data rows.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Live browser preview -->
+          <div style="margin-top:16px;">
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">What the browser actually shows:</div>
+            <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+              <table style="border-collapse:collapse;border:3px solid #333;font-family:'Lato',sans-serif;font-size:13pt;">
+                <tr>
+                  <th style="border:3px solid #333;padding:9px 18px;text-align:center;background:lightblue;">Subject</th>
+                  <th style="border:3px solid #333;padding:9px 18px;text-align:center;background:lightblue;">Grade</th>
+                </tr>
+                <tr>
+                  <td style="border:3px solid #333;padding:9px 18px;text-align:center;">Maths</td>
+                  <td style="border:3px solid #333;padding:9px 18px;text-align:center;">A</td>
+                </tr>
+                <tr>
+                  <td style="border:3px solid #333;padding:9px 18px;text-align:center;">English</td>
+                  <td style="border:3px solid #333;padding:9px 18px;text-align:center;">B</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Key takeaways -->
+          <div style="margin-top:14px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+            <strong>Three key points to remember:</strong>
+            <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+              <li><code style="font-family:'Courier New',monospace;">border="n"</code> goes on <code style="font-family:'Courier New',monospace;">&lt;table&gt;</code> and controls the <strong>border thickness in pixels</strong> for the whole table.</li>
+              <li><code style="font-family:'Courier New',monospace;">bgcolor="colour"</code> goes on individual <code style="font-family:'Courier New',monospace;">&lt;td&gt;</code> or <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> cells &mdash; it shades <strong>that one cell only</strong>.</li>
+              <li><code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> cells are always <strong>bold and centred automatically</strong> &mdash; that is the whole point of using <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> instead of <code style="font-family:'Courier New',monospace;">&lt;td&gt;</code> for headings.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WRONG: A -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> <code style="font-family:'Courier New',monospace;">bgcolor</code> only affects the <em>individual cell</em> it is written on &mdash; not the whole table. Here, <code style="font-family:'Courier New',monospace;">bgcolor="lightblue"</code> is on the two <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> heading cells, so <strong>only those two cells</strong> get the blue background. The <code style="font-family:'Courier New',monospace;">&lt;td&gt;</code> data cells below remain plain white.
+      </div>
+
+      <!-- WRONG: B -->
+      <div class="fb fb-bad fb-bad-b">
+        &#10007; <strong>Not quite.</strong> <code style="font-family:'Courier New',monospace;">border="3"</code> controls the <strong>border thickness in pixels</strong>, not the width of the table. The number 3 means a <strong>3-pixel-thick border</strong> drawn around the table and between its cells. To control how wide the table is, you would use the <code style="font-family:'Courier New',monospace;">width</code> attribute instead.
+      </div>
+
+      <!-- WRONG: D -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite &mdash; both statements are wrong.</strong> First, <code style="font-family:'Courier New',monospace;">border="3"</code> in HTML creates a <strong>solid</strong> border (not dotted) &mdash; dotted styles need CSS. Second, <code style="font-family:'Courier New',monospace;">bgcolor</code> <em>is</em> a valid HTML attribute that works directly on <code style="font-family:'Courier New',monospace;">&lt;td&gt;</code> and <code style="font-family:'Courier New',monospace;">&lt;th&gt;</code> tags without any CSS needed at all.
+      </div>
+
+    </div>
+  </div><!-- end question card -->
+
+  <!-- Closing strip -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
